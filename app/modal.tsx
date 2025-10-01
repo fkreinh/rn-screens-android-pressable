@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Button, Pressable, StyleSheet, Text, View } from "react-native";
+import { useRouter } from "expo-router";
 
-export default function Details() {
+export default function Modal() {
+  const router = useRouter();
   const [pressCount, setPressCount] = useState(0);
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Details Screen (Inside Native Stack)</Text>
+      <Text style={styles.title}>Native Modal Screen</Text>
       <Text style={styles.subtitle}>
-        This Pressable is inside a native stack screen
+        This Pressable is inside a native modal (using react-native-screens)
       </Text>
 
       <Pressable
@@ -24,6 +26,8 @@ export default function Details() {
       <Text style={styles.note}>
         On Android device, this Pressable may not work properly ❌
       </Text>
+
+      <Button title="Close Modal" onPress={() => router.back()} />
     </View>
   );
 }

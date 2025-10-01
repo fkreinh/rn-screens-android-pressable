@@ -1,102 +1,44 @@
 import { useState } from "react";
-import { Button, Modal, Pressable, StyleSheet, Text, View } from "react-native";
-import { Screen, ScreenStack } from "react-native-screens";
+import { Button, Pressable, StyleSheet, Text, View } from "react-native";
+import { Link } from "expo-router";
 
 export default function Index() {
-  const [modalVisible, setModalVisible] = useState(false);
-  const [outsidePressCount, setOutsidePressCount] = useState(0);
-  const [insidePressCount, setInsidePressCount] = useState(0);
+  const [pressCount, setPressCount] = useState(0);
 
   return (
-    <View style={styles.fullContainer}>
-      <View style={styles.container}>
-        <Text style={styles.title}>Outside Native Stack</Text>
-        <Text style={styles.subtitle}>
-          This Pressable is outside the native stack container
-        </Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>Home Screen</Text>
+      <Text style={styles.subtitle}>
+        This Pressable is on the home screen (outside modal)
+      </Text>
 
-        <Pressable
-          style={({ pressed }) => [
-            styles.button,
-            styles.buttonOutside,
-            pressed && styles.buttonPressed,
-          ]}
-          onPress={() => setOutsidePressCount(outsidePressCount + 1)}
-        >
-          <Text style={styles.buttonText}>
-            Press me! (Count: {outsidePressCount})
-          </Text>
-        </Pressable>
-
-        <Text style={styles.note}>This Pressable should work ✅</Text>
-
-        <Button
-          title="Open Modal with Native Stack"
-          onPress={() => setModalVisible(true)}
-        />
-      </View>
-
-      <Modal
-        visible={modalVisible}
-        animationType="slide"
-        onRequestClose={() => setModalVisible(false)}
+      <Pressable
+        style={({ pressed }) => [
+          styles.button,
+          styles.buttonOutside,
+          pressed && styles.buttonPressed,
+        ]}
+        onPress={() => setPressCount(pressCount + 1)}
       >
-        <ScreenStack style={styles.screenStack}>
-          <Screen
-            style={styles.screen}
-            stackPresentation="push"
-            activityState={2}
-          >
-            <View style={styles.container}>
-              <Text style={styles.title}>Inside Native Stack (Screen)</Text>
-              <Text style={styles.subtitle}>
-                This Pressable is inside a react-native-screens Screen component
-              </Text>
+        <Text style={styles.buttonText}>Press me! (Count: {pressCount})</Text>
+      </Pressable>
 
-              <Pressable
-                style={({ pressed }) => [
-                  styles.button,
-                  pressed && styles.buttonPressed,
-                ]}
-                onPress={() => setInsidePressCount(insidePressCount + 1)}
-              >
-                <Text style={styles.buttonText}>
-                  Press me! (Count: {insidePressCount})
-                </Text>
-              </Pressable>
+      <Text style={styles.note}>This Pressable should work ✅</Text>
 
-              <Text style={styles.note}>
-                On Android device, this Pressable may not work properly ❌
-              </Text>
-
-              <Button
-                title="Close Modal"
-                onPress={() => setModalVisible(false)}
-              />
-            </View>
-          </Screen>
-        </ScreenStack>
-      </Modal>
+      <Link href="/modal" asChild>
+        <Button title="Open Native Modal" />
+      </Link>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  fullContainer: {
-    flex: 1,
-  },
   container: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     padding: 20,
     backgroundColor: "#fff",
-  },
-  screenStack: {
-    flex: 1,
-  },
-  screen: {
-    flex: 1,
   },
   title: {
     fontSize: 20,

@@ -4,13 +4,13 @@ This repository demonstrates a bug where `Pressable` components do not work prop
 
 ## Bug Description
 
-When a `Pressable` component is rendered inside a `Screen` component from `react-native-screens` (specifically using `ScreenStack` and `Screen` with `stackPresentation="push"`), it fails to respond to touch events on Android physical devices (works fine on emulators and iOS).
+When a `Pressable` component is rendered inside a native modal screen (using `react-native-screens` under the hood), it fails to respond to touch events on Android physical devices (works fine on emulators and iOS).
 
-This demo uses the bare `Screen` and `ScreenStack` components directly to show the issue at the `react-native-screens` level. This is the same underlying implementation used by:
+This demo uses Expo Router's native modal presentation (`presentation: "modal"`), which uses `react-native-screens` internally. This is the same underlying issue that affects:
 
-- `@react-navigation/native-stack`
-- `@lodev09/react-native-true-sheet`
-- Expo Router (native stack mode)
+- `@react-navigation/native-stack` (native modals and screens)
+- `@lodev09/react-native-true-sheet` (native bottom sheets)
+- Expo Router (native stack and modal presentations)
 
 ## Quick Test
 
@@ -39,7 +39,7 @@ https://expo.dev/accounts/felipe-krein/projects/android-stack-pressable/builds/5
 
 4. Test the Pressables:
    - **Home Screen**: Pressable works correctly ✅
-   - **Details Screen** (tap "Go to Details Screen"): Pressable does not respond on Android device ❌
+   - **Native Modal** (tap "Open Native Modal"): Pressable does not respond on Android device ❌
 
 ## Environment
 
