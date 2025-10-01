@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "android-stack-pressable",
+    "slug": "android-stack-pressable",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.felipekrein.androidstackpressable"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/android-icon-foreground.png"
+      },
+      "package": "com.felipekrein.androidstackpressable"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "e4886b90-1c86-46ae-a243-2a13ce583324"
+      }
+    }
+  }
+}
